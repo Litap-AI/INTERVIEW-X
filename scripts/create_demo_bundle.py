@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from itertools import pairwise
 from pathlib import Path
+from typing import Literal
 from uuid import UUID
 
 from interview_x.schemas.records import (
@@ -21,6 +22,15 @@ from interview_x.taxonomy.record_validator import validate_question_taxonomy
 from interview_x.taxonomy.rubric_loader import load_answer_rubric
 
 ROOT = Path(__file__).resolve().parents[1]
+
+EvidenceStatus = Literal["present", "partial", "missing"]
+OverallQualityLabel = Literal[
+    "inadequate",
+    "weak",
+    "acceptable",
+    "strong",
+    "exceptional",
+]
 OUTPUT = ROOT / "data" / "examples" / "interview_x_demo_001"
 
 CREATED_AT = datetime(
@@ -101,7 +111,7 @@ def evidence(
     text: str,
     evidence_type: str,
     phrase: str | None,
-    status: str,
+    status: EvidenceStatus,
     rationale: str,
 ) -> EvidenceItem:
     if status == "missing":
@@ -142,7 +152,7 @@ def dimension(
 def make_evaluation(
     evaluation_id: UUID,
     answer: AnswerRecord,
-    quality: str,
+    quality: OverallQualityLabel,
     scores: list[DimensionScore],
     evidence_items: list[EvidenceItem],
 ) -> AnswerEvaluationRecord:
