@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# uv
+.python-version.bak
+
+# Rust
+target/
+rust/target/
+
+# Dataset files: never commit raw or generated datasets by default
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+
+# Local configurations and secrets
+.env
+.env.*
+!.env.example
+
+# Generated artifacts
+artifacts/
+*.log
+*.sqlite3
+
+# macOS
+.DS_Store
+.AppleDouble

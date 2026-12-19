@@ -1,0 +1,151 @@
+profile_id: india
+profile_version: "0.1.0"
+status: draft
+
+country:
+  name: India
+  iso_alpha2: IN
+  primary_scope: national
+  subnational_units:
+    - states
+    - union_territories
+
+qualification_framework:
+  name: National Skills Qualification Framework
+  abbreviation: NSQF
+  authority: National Council for Vocational Education and Training
+  levels:
+    minimum: 1
+    maximum: 8
+  descriptors:
+    - professional_theoretical_knowledge
+    - professional_and_technical_skills
+    - aptitude_and_soft_skills
+    - broad_learning_outcomes
+    - responsibility_level
+  learning_pathways:
+    - formal
+    - non_formal
+    - informal
+    - experiential
+  recognition_of_prior_learning: true
+
+occupational_standards:
+  framework: National Occupational Standards
+  abbreviation: NOS
+  related_qualification_structure: Qualification Packs
+  mapping:
+    - job_role
+    - occupational_function
+    - performance_outcome
+    - required_knowledge
+    - required_skills
+
+qualification_registry:
+  name: National Qualification Register
+  current_portal: https://kaushalverse.ncvet.gov.in/homepage/repository
+
+employment_contexts:
+  - campus_fresher_recruitment
+  - experienced_lateral_recruitment
+  - apprenticeship_selection
+  - iti_and_vocational_recruitment
+  - diploma_and_polytechnic_recruitment
+  - skilled_trade_assessment
+  - private_sector_interview
+  - multinational_company_interview
+  - government_recruitment
+  - public_sector_enterprise_recruitment
+  - gig_and_platform_work_screening
+  - career_transition
+
+education_and_experience_pathways:
+  - secondary_school
+  - higher_secondary
+  - iti
+  - polytechnic_diploma
+  - undergraduate
+  - postgraduate
+  - doctoral
+  - apprenticeship
+  - vocational_qualification
+  - recognition_of_prior_learning
+  - informal_work_experience
+  - self_taught_and_portfolio_based
+
+industry_sectors:
+  - information_technology
+  - it_enabled_services
+  - banking_financial_services_and_insurance
+  - manufacturing
+  - automotive
+  - electronics
+  - agriculture_and_allied
+  - healthcare
+  - pharmaceuticals
+  - construction_and_infrastructure
+  - education_and_research
+  - logistics_and_transport
+  - retail_and_ecommerce
+  - hospitality_and_tourism
+  - public_administration
+  - energy_and_utilities
+  - media_and_communications
+  - other
+
+language_context:
+  initial_language: en
+  multilingual_ready: true
+  future_language_support:
+    - hi
+    - mr
+    - ta
+    - te
+    - kn
+    - bn
+    - gu
+    - ml
+    - pa
+  safeguards:
+    - Do not equate English fluency with job competence.
+    - Do not penalise regional accents or dialects.
+    - Record response language separately from answer quality.
+    - Preserve meaning during translation.
+    - Human-review multilingual benchmark samples.
+
+accessibility_and_fairness:
+  principles:
+    - job_relevant_evaluation
+    - accessible_interview_formats
+    - reasonable_accommodation
+    - consistent_scoring
+    - evidence_based_assessment
+  prohibited_shortcuts:
+    - regional_stereotyping
+    - accent_based_scoring
+    - institution_prestige_as_competence
+    - language_proficiency_as_general_intelligence
+    - demographic_proxy_scoring
+
+official_references:
+  - name: Revised National Skills Qualification Framework
+    authority: NCVET
+    url: https://ncvet.gov.in/
+  - name: National Occupational Standards
+    authority: NSDC
+    url: https://www.nsdcindia.org/national-occupational-standards
+  - name: National Occupational Standards and Model Curriculum
+    authority: NSDC
+    url: https://www.nsdcindia.org/national-occupational-standards-and-model-curriculum
+  - name: National Career Service
+    authority: Ministry of Labour and Employment
+    url: https://www.ncs.gov.in/
+  - name: National Qualification Register
+    authority: NCVET
+    url: https://kaushalverse.ncvet.gov.in/homepage/repository
+
+annotation_policy:
+  country_context_is_not_a_personality_label: true
+  qualifications_do_not_replace_skill_evidence: true
+  all_external_framework_versions_must_be_recorded: true
+  verify_framework_status_before_release: true

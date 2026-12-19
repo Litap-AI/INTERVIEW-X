@@ -1,0 +1,202 @@
+taxonomy_id: interview_x_core
+taxonomy_version: "0.1.0"
+status: draft
+language: en
+
+design_principles:
+  - Use independent classification dimensions.
+  - Separate question format from question intent.
+  - Separate role context from competency.
+  - Evaluate answer evidence, not personality.
+  - Permit multiple valid answers.
+  - Keep psychology mappings theory-informed, not diagnostically valid.
+  - Support extension without breaking existing identifiers.
+
+question_formats:
+  - behavioral_past
+  - situational_hypothetical
+  - knowledge_explanation
+  - technical_practical
+  - case_problem_solving
+  - motivation_values
+  - career_experience
+  - reflective_learning
+  - clarification_probe
+
+question_intents:
+  - elicit_past_evidence
+  - assess_hypothetical_judgment
+  - assess_domain_knowledge
+  - assess_problem_solving
+  - explore_motivation
+  - assess_reflection
+  - assess_prioritization
+  - assess_ethical_reasoning
+  - clarify_or_verify_claim
+
+job_families:
+  - software_engineering
+  - data_and_ai
+  - product_and_design
+  - business_and_operations
+  - finance_and_accounting
+  - sales_and_customer_success
+  - human_resources
+  - marketing_and_communications
+  - engineering_and_manufacturing
+  - healthcare_and_life_sciences
+  - education_and_research
+  - public_sector_and_policy
+  - legal_and_compliance
+  - general_cross_functional
+  - other
+
+seniority_levels:
+  - entry
+  - early_career
+  - mid_level
+  - senior
+  - lead
+  - manager
+  - director
+  - executive
+  - unspecified
+
+difficulty_levels:
+  foundational: "Direct question with limited ambiguity and few constraints."
+  applied: "Requires applying knowledge or experience to a familiar work context."
+  complex: "Requires multiple reasoning steps, stakeholders, or competing priorities."
+  ambiguous_high_constraint: "Requires reasoning under substantial ambiguity, uncertainty, or conflicting constraints."
+
+competency_families:
+  analytical_and_cognitive:
+    - analytical_reasoning
+    - critical_thinking
+    - problem_solving
+    - decision_making
+    - systems_thinking
+  execution_and_adaptation:
+    - planning_and_organization
+    - prioritization
+    - accountability
+    - ownership
+    - adaptability
+    - learning_agility
+    - quality_orientation
+  interpersonal:
+    - communication
+    - collaboration
+    - conflict_management
+    - stakeholder_management
+    - customer_orientation
+  leadership:
+    - team_leadership
+    - coaching_and_development
+    - delegation
+    - strategic_thinking
+    - change_leadership
+  professional_judgment:
+    - ethical_judgment
+    - risk_awareness
+    - professional_responsibility
+  domain_expertise:
+    - technical_knowledge
+    - functional_expertise
+
+evidence_types:
+  - situation_context
+  - task_or_objective
+  - personal_contribution
+  - action_taken
+  - reasoning
+  - constraints_and_tradeoffs
+  - stakeholders
+  - outcome
+  - measurable_result
+  - reflection
+  - learning
+
+follow_up_intents:
+  - clarify_ambiguity
+  - request_specific_example
+  - probe_personal_contribution
+  - probe_reasoning
+  - quantify_or_describe_outcome
+  - explore_tradeoffs
+  - examine_assumptions
+  - explore_reflection
+  - resolve_apparent_inconsistency
+  - escalate_scenario
+  - transition_topic
+  - close_thread
+
+answer_evaluation_dimensions:
+  - relevance
+  - specificity
+  - contribution_clarity
+  - reasoning_quality
+  - evidence_quality
+  - outcome_and_impact
+  - reflection_and_learning
+  - communication_clarity
+
+answer_quality_labels:
+  - inadequate
+  - weak
+  - acceptable
+  - strong
+  - exceptional
+
+psychology_mapping:
+  status_default: theory_informed_not_psychometrically_validated
+  required_fields:
+    - theory_reference
+    - construct
+    - interview_application
+    - observable_indicators
+    - alternative_explanations
+    - interpretation_limitations
+  prohibited_inferences:
+    - clinical_diagnosis
+    - mental_health_status
+    - definitive_personality_type
+    - hiring_suitability_from_psychological_constructs
+
+provenance:
+  source_types:
+    - human_authored
+    - expert_annotated
+    - ai_generated
+    - public_source_adapted
+    - synthetic_scenario
+  review_statuses:
+    - unreviewed
+    - automated_checks_passed
+    - human_reviewed
+    - expert_reviewed
+    - rejected
+  required_fields:
+    - source_type
+    - source_reference
+    - license
+    - generation_method
+    - pipeline_version
+    - created_at
+    - review_status
+
+conversation:
+  turn_types:
+    - primary_question
+    - candidate_response
+    - follow_up_question
+    - clarification_response
+    - interviewer_probe
+    - closing
+  transition_types:
+    - clarification
+    - evidence_probe
+    - depth_probe
+    - reflection
+    - scenario_escalation
+    - topic_transition
+    - conversation_close
