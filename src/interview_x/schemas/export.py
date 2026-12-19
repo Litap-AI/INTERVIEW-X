@@ -21,9 +21,7 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
 
 JSON_SCHEMA_DRAFT = "https://json-schema.org/draft/2020-12/schema"
 
-REPOSITORY_RAW_URL = (
-    "https://raw.githubusercontent.com/Litap-AI/INTERVIEW-X/main"
-)
+REPOSITORY_RAW_URL = "https://raw.githubusercontent.com/Litap-AI/INTERVIEW-X/main"
 
 
 def export_json_schemas(output_dir: Path) -> list[Path]:

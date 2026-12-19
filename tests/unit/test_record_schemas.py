@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 import pytest
@@ -24,7 +24,7 @@ def provenance() -> ProvenanceRecord:
         origin_type="synthetic_scenario",
         generation_method="rule_based",
         pipeline_version="0.1.0",
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
         review_status="unreviewed",
     )
 
@@ -85,7 +85,7 @@ def test_model_generated_provenance_requires_model_metadata():
             origin_type="ai_generated",
             generation_method="model_generated",
             pipeline_version="0.1.0",
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
 
 
@@ -95,7 +95,7 @@ def test_public_adaptation_requires_source_and_license():
             origin_type="public_source_adapted",
             generation_method="adapted",
             pipeline_version="0.1.0",
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
 
 
@@ -140,6 +140,9 @@ def test_answer_evaluation_and_evidence_links():
             },
         ],
         overall_quality_label="acceptable",
+        overall_quality_rationale=(
+            "The response is evaluated against the question and relevant evidence."
+        ),
         evaluation_method="human",
         evaluator_id="reviewer_001",
         confidence=0.85,
@@ -174,6 +177,9 @@ def test_evidence_span_cannot_exceed_answer():
             }
         ],
         overall_quality_label="acceptable",
+        overall_quality_rationale=(
+            "The response is evaluated against the question and relevant evidence."
+        ),
         evaluation_method="model",
         evaluator_model_id="example-model",
         confidence=0.7,
@@ -244,9 +250,7 @@ def test_json_schema_export_creates_four_contracts(tmp_path):
     for path in exported:
         schema = json.loads(path.read_text(encoding="utf-8"))
 
-        assert schema["$schema"] == (
-            "https://json-schema.org/draft/2020-12/schema"
-        )
+        assert schema["$schema"] == ("https://json-schema.org/draft/2020-12/schema")
         assert "$id" in schema
         assert "properties" in schema
         assert "required" in schema
@@ -267,6 +271,9 @@ def test_illustrative_evaluation_requires_methodology_note():
                 }
             ],
             overall_quality_label="acceptable",
+            overall_quality_rationale=(
+                "The response is evaluated against the question and relevant evidence."
+            ),
             evaluation_method="illustrative",
             confidence=0.7,
         )

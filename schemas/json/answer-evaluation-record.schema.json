@@ -2,7 +2,7 @@
   "$defs": {
     "DimensionScore": {
       "additionalProperties": false,
-      "description": "A single rubric dimension score and its explanation.",
+      "description": "A scored or explicitly non-applicable rubric dimension.",
       "properties": {
         "dimension_id": {
           "minLength": 2,
@@ -10,11 +10,28 @@
           "title": "Dimension Id",
           "type": "string"
         },
+        "status": {
+          "default": "scored",
+          "enum": [
+            "scored",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
         "score": {
-          "maximum": 5,
-          "minimum": 1,
-          "title": "Score",
-          "type": "integer"
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Score"
         },
         "rationale": {
           "minLength": 10,
@@ -24,7 +41,6 @@
       },
       "required": [
         "dimension_id",
-        "score",
         "rationale"
       ],
       "title": "DimensionScore",
@@ -151,6 +167,11 @@
       "title": "Overall Quality Label",
       "type": "string"
     },
+    "overall_quality_rationale": {
+      "minLength": 10,
+      "title": "Overall Quality Rationale",
+      "type": "string"
+    },
     "evaluation_method": {
       "enum": [
         "human",
@@ -204,6 +225,14 @@
       "default": null,
       "title": "Evaluator Model Id"
     },
+    "adjudicates_evaluation_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Adjudicates Evaluation Ids",
+      "type": "array"
+    },
     "review_status": {
       "default": "unreviewed",
       "enum": [
@@ -231,6 +260,7 @@
     "rubric_version",
     "dimension_scores",
     "overall_quality_label",
+    "overall_quality_rationale",
     "evaluation_method",
     "confidence"
   ],

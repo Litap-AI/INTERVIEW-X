@@ -2,7 +2,14 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    StringConstraints,
+    model_validator,
+)
 
 Slug = Annotated[
     str,
@@ -77,14 +84,10 @@ class InterviewTaxonomy(StrictModel):
 
         for family, competencies in self.competency_families.items():
             if not competencies:
-                raise ValueError(
-                    f"Competency family '{family}' cannot be empty"
-                )
+                raise ValueError(f"Competency family '{family}' cannot be empty")
 
             if len(competencies) != len(set(competencies)):
-                raise ValueError(
-                    f"Duplicate competency in family '{family}'"
-                )
+                raise ValueError(f"Duplicate competency in family '{family}'")
 
             all_competencies.extend(competencies)
 
@@ -196,12 +199,9 @@ class IndiaRegionalProfile(StrictModel):
         if self.country.iso_alpha2 != "IN":
             raise ValueError("India profile must use ISO country code IN")
 
-        if (
-            self.qualification_framework.abbreviation == "NSQF"
-            and (
-                self.qualification_framework.levels.minimum != 1
-                or self.qualification_framework.levels.maximum != 8
-            )
+        if self.qualification_framework.abbreviation == "NSQF" and (
+            self.qualification_framework.levels.minimum != 1
+            or self.qualification_framework.levels.maximum != 8
         ):
             raise ValueError("The configured NSQF range must be levels 1 to 8")
 

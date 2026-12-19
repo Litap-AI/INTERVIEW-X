@@ -2,6 +2,7 @@
 
 import json
 from datetime import datetime, timedelta, timezone
+from itertools import pairwise
 from pathlib import Path
 from uuid import UUID
 
@@ -17,12 +18,17 @@ from interview_x.schemas.records import (
 )
 from interview_x.taxonomy.loader import load_taxonomy_files
 from interview_x.taxonomy.record_validator import validate_question_taxonomy
+from interview_x.taxonomy.rubric_loader import load_answer_rubric
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "examples" / "interview_x_demo_001"
 
 CREATED_AT = datetime(
-    2026, 12, 19, 12, 0,
+    2026,
+    12,
+    19,
+    12,
+    0,
     tzinfo=timezone(timedelta(hours=5, minutes=30)),
 )
 
@@ -140,14 +146,35 @@ def make_evaluation(
     scores: list[DimensionScore],
     evidence_items: list[EvidenceItem],
 ) -> AnswerEvaluationRecord:
+    rubric = load_answer_rubric(ROOT)
+    supplied_scores = {item.dimension_id: item for item in scores}
+
+    for rubric_dimension in rubric.dimensions:
+        supplied_scores.setdefault(
+            rubric_dimension.id,
+            DimensionScore(
+                dimension_id=rubric_dimension.id,
+                status="not_applicable",
+                score=None,
+                rationale=(
+                    "This dimension was not elicited by the question's "
+                    "defined assessment objective."
+                ),
+            ),
+        )
+
     return AnswerEvaluationRecord(
         evaluation_id=evaluation_id,
         answer_id=answer.answer_id,
         question_id=answer.question_id,
         rubric_version="0.1.0",
-        dimension_scores=scores,
+        dimension_scores=list(supplied_scores.values()),
         evidence_items=evidence_items,
         overall_quality_label=quality,
+        overall_quality_rationale=(
+            f"Synthetic illustrative rationale for the {quality} label. "
+            "This is not an expert-validated judgment."
+        ),
         evaluation_method="illustrative",
         confidence=0.70,
         methodology_note=DEMO_NOTE,
@@ -261,24 +288,45 @@ def main() -> None:
         weak,
         "weak",
         [
-            dimension("relevance", 2, "The response addresses the topic but not the past-event request."),
-            dimension("specificity", 1, "No concrete event or workplace context is described."),
-            dimension("contribution_clarity", 2, "A proposed action is mentioned, not an actual contribution."),
-            dimension("reasoning_quality", 1, "No decision criteria or reasoning are provided."),
-            dimension("outcome_and_impact", 1, "No result from a real event is reported."),
+            dimension(
+                "relevance",
+                2,
+                "The response addresses the topic but not the past-event request.",
+            ),
+            dimension(
+                "specificity", 1, "No concrete event or workplace context is described."
+            ),
+            dimension(
+                "contribution_clarity",
+                2,
+                "A proposed action is mentioned, not an actual contribution.",
+            ),
+            dimension(
+                "reasoning_quality",
+                1,
+                "No decision criteria or reasoning are provided.",
+            ),
+            dimension(
+                "outcome_and_impact", 1, "No result from a real event is reported."
+            ),
         ],
         [
             evidence(
-                weak_text, "action_taken", "listen to both colleagues",
-                "partial", "A generic intended action appears, but no past action is evidenced."
+                weak_text,
+                "action_taken",
+                "listen to both colleagues",
+                "partial",
+                "A generic intended action appears, but no past action is evidenced.",
             ),
             evidence(
-                weak_text, "situation_context", None,
-                "missing", "The response gives no specific past situation."
+                weak_text,
+                "situation_context",
+                None,
+                "missing",
+                "The response gives no specific past situation.",
             ),
             evidence(
-                weak_text, "outcome", None,
-                "missing", "No actual outcome is described."
+                weak_text, "outcome", None, "missing", "No actual outcome is described."
             ),
         ],
     )
@@ -288,36 +336,61 @@ def main() -> None:
         acceptable,
         "acceptable",
         [
-            dimension("relevance", 4, "The response addresses the disagreement and deadline."),
-            dimension("specificity", 3, "A project context and disagreement are identified."),
-            dimension("contribution_clarity", 3, "The candidate describes asking questions and proposing an option."),
-            dimension("reasoning_quality", 3, "The deadline and risks inform the decision."),
-            dimension("outcome_and_impact", 3, "A delivery outcome is stated but not quantified."),
+            dimension(
+                "relevance", 4, "The response addresses the disagreement and deadline."
+            ),
+            dimension(
+                "specificity", 3, "A project context and disagreement are identified."
+            ),
+            dimension(
+                "contribution_clarity",
+                3,
+                "The candidate describes asking questions and proposing an option.",
+            ),
+            dimension(
+                "reasoning_quality", 3, "The deadline and risks inform the decision."
+            ),
+            dimension(
+                "outcome_and_impact",
+                3,
+                "A delivery outcome is stated but not quantified.",
+            ),
         ],
         [
             evidence(
-                acceptable_text, "situation_context",
+                acceptable_text,
+                "situation_context",
                 "two developers disagreed about whether to rebuild a reporting module or keep the existing version",
-                "present", "The project disagreement and alternatives are identifiable."
+                "present",
+                "The project disagreement and alternatives are identifiable.",
             ),
             evidence(
-                acceptable_text, "personal_contribution",
+                acceptable_text,
+                "personal_contribution",
                 "I asked each person to explain the risks",
-                "present", "A specific interviewer-relevant personal action is described."
+                "present",
+                "A specific interviewer-relevant personal action is described.",
             ),
             evidence(
-                acceptable_text, "reasoning",
+                acceptable_text,
+                "reasoning",
                 "compared the options against our deadline",
-                "present", "The answer identifies a decision criterion."
+                "present",
+                "The answer identifies a decision criterion.",
             ),
             evidence(
-                acceptable_text, "outcome",
+                acceptable_text,
+                "outcome",
                 "We submitted the project on time",
-                "present", "The delivery outcome is stated."
+                "present",
+                "The delivery outcome is stated.",
             ),
             evidence(
-                acceptable_text, "measurable_result", None,
-                "missing", "No quantitative impact or comparison is provided."
+                acceptable_text,
+                "measurable_result",
+                None,
+                "missing",
+                "No quantitative impact or comparison is provided.",
             ),
         ],
     )
@@ -327,43 +400,79 @@ def main() -> None:
         strong,
         "strong",
         [
-            dimension("relevance", 5, "The response directly addresses the behavioural question."),
-            dimension("specificity", 4, "It includes a concrete release context and competing options."),
-            dimension("contribution_clarity", 4, "The candidate's facilitation and ownership are explicit."),
-            dimension("reasoning_quality", 4, "Customer impact, risk, effort, and deadline inform the choice."),
-            dimension("outcome_and_impact", 4, "The delivery and defect outcomes are described."),
-            dimension("reflection_and_learning", 4, "The answer includes a concrete learning-oriented follow-through."),
+            dimension(
+                "relevance",
+                5,
+                "The response directly addresses the behavioural question.",
+            ),
+            dimension(
+                "specificity",
+                4,
+                "It includes a concrete release context and competing options.",
+            ),
+            dimension(
+                "contribution_clarity",
+                4,
+                "The candidate's facilitation and ownership are explicit.",
+            ),
+            dimension(
+                "reasoning_quality",
+                4,
+                "Customer impact, risk, effort, and deadline inform the choice.",
+            ),
+            dimension(
+                "outcome_and_impact",
+                4,
+                "The delivery and defect outcomes are described.",
+            ),
+            dimension(
+                "reflection_and_learning",
+                4,
+                "The answer includes a concrete learning-oriented follow-through.",
+            ),
         ],
         [
             evidence(
-                strong_text, "situation_context",
+                strong_text,
+                "situation_context",
                 "two developers disagreed about rewriting a reporting service or patching the existing implementation",
-                "present", "The disagreement and alternatives are specific."
+                "present",
+                "The disagreement and alternatives are specific.",
             ),
             evidence(
-                strong_text, "personal_contribution",
+                strong_text,
+                "personal_contribution",
                 "I facilitated a short review",
-                "present", "The candidate explicitly identifies their role."
+                "present",
+                "The candidate explicitly identifies their role.",
             ),
             evidence(
-                strong_text, "reasoning",
+                strong_text,
+                "reasoning",
                 "each person listed the customer impact, delivery risk, and estimated effort",
-                "present", "The decision considered multiple relevant criteria."
+                "present",
+                "The decision considered multiple relevant criteria.",
             ),
             evidence(
-                strong_text, "action_taken",
+                strong_text,
+                "action_taken",
                 "I documented the decision and assigned owners to each task",
-                "present", "The response describes follow-through and accountability."
+                "present",
+                "The response describes follow-through and accountability.",
             ),
             evidence(
-                strong_text, "outcome",
+                strong_text,
+                "outcome",
                 "We shipped on schedule, resolved the reported defects, and avoided introducing an untested rewrite.",
-                "present", "The response describes delivery and risk-related outcomes."
+                "present",
+                "The response describes delivery and risk-related outcomes.",
             ),
             evidence(
-                strong_text, "reflection",
+                strong_text,
+                "reflection",
                 "I asked the team to record the decision criteria for future planning",
-                "present", "The candidate identifies a learning-oriented team practice."
+                "present",
+                "The candidate identifies a learning-oriented team practice.",
             ),
         ],
     )
@@ -373,32 +482,60 @@ def main() -> None:
         followup_answer,
         "strong",
         [
-            dimension("relevance", 5, "The response answers the follow-up about criteria and agreement."),
-            dimension("specificity", 4, "It identifies explicit decision criteria and constraints."),
-            dimension("contribution_clarity", 5, "The candidate describes their own facilitation and documentation."),
-            dimension("reasoning_quality", 4, "The response explains why a rewrite was deferred."),
-            dimension("outcome_and_impact", 3, "Agreement and the decision are reported without later impact measures."),
+            dimension(
+                "relevance",
+                5,
+                "The response answers the follow-up about criteria and agreement.",
+            ),
+            dimension(
+                "specificity",
+                4,
+                "It identifies explicit decision criteria and constraints.",
+            ),
+            dimension(
+                "contribution_clarity",
+                5,
+                "The candidate describes their own facilitation and documentation.",
+            ),
+            dimension(
+                "reasoning_quality",
+                4,
+                "The response explains why a rewrite was deferred.",
+            ),
+            dimension(
+                "outcome_and_impact",
+                3,
+                "Agreement and the decision are reported without later impact measures.",
+            ),
         ],
         [
             evidence(
-                followup_text, "reasoning",
+                followup_text,
+                "reasoning",
                 "customer impact, delivery risk, and estimated effort",
-                "present", "Three decision criteria are named."
+                "present",
+                "Three decision criteria are named.",
             ),
             evidence(
-                followup_text, "constraints_and_tradeoffs",
+                followup_text,
+                "constraints_and_tradeoffs",
                 "could not be tested fully before the deadline",
-                "present", "A delivery constraint is explicitly described."
+                "present",
+                "A delivery constraint is explicitly described.",
             ),
             evidence(
-                followup_text, "personal_contribution",
+                followup_text,
+                "personal_contribution",
                 "I summarised that trade-off",
-                "present", "The candidate describes a personal contribution."
+                "present",
+                "The candidate describes a personal contribution.",
             ),
             evidence(
-                followup_text, "action_taken",
+                followup_text,
+                "action_taken",
                 "recorded the decision and task owners",
-                "present", "The candidate describes documenting implementation ownership."
+                "present",
+                "The candidate describes documenting implementation ownership.",
             ),
         ],
     )
@@ -481,14 +618,16 @@ def main() -> None:
             if linked_answer is None:
                 raise ValueError(f"Unknown answer in conversation: {turn.answer_id}")
             if linked_answer.question_id != turn.question_id:
-                raise ValueError("Conversation turn links mismatched question and answer.")
+                raise ValueError(
+                    "Conversation turn links mismatched question and answer."
+                )
 
     turn_ids = {turn.turn_id for turn in turns}
     for turn in turns:
         if turn.parent_turn_id and turn.parent_turn_id not in turn_ids:
             raise ValueError("Conversation contains an unknown parent turn.")
 
-    for previous, current in zip(turns, turns[1:]):
+    for previous, current in pairwise(turns):
         if current.turn_index != previous.turn_index + 1:
             raise ValueError("Conversation turn indices must be sequential.")
         if current.parent_turn_id != previous.turn_id:

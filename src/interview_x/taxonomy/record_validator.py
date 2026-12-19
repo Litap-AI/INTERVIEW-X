@@ -35,9 +35,7 @@ def validate_question_taxonomy(
 
     for field_name, (value, allowed) in checks.items():
         if value not in allowed:
-            raise ValueError(
-                f"Unsupported {field_name}: {value}"
-            )
+            raise ValueError(f"Unsupported {field_name}: {value}")
 
     multi_value_checks = {
         "question_intents": (
@@ -57,6 +55,4 @@ def validate_question_taxonomy(
     for field_name, (values, allowed) in multi_value_checks.items():
         invalid = set(values) - allowed
         if invalid:
-            raise ValueError(
-                f"Unsupported {field_name}: {sorted(invalid)}"
-            )
+            raise ValueError(f"Unsupported {field_name}: {sorted(invalid)}")

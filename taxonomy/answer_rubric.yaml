@@ -1,0 +1,270 @@
+rubric_id: interview_x_answer_quality
+rubric_version: "0.1.0"
+status: draft
+
+design_principles:
+  - Evaluate the answer against its question and job context.
+  - Evaluate observable response evidence rather than the person.
+  - Use behaviourally anchored rating descriptions.
+  - Permit multiple valid answers and different approaches.
+  - Select applicable dimensions before evaluating the answer.
+  - Keep individual reviewer ratings separate.
+  - Never interpret an answer as a psychological diagnosis.
+  - Do not assume one answer format suits every question type.
+
+rating_scale:
+  type: ordinal
+  minimum: 1
+  maximum: 5
+  anchors:
+    1: not_demonstrated_or_materially_incorrect
+    2: limited
+    3: adequate
+    4: strong
+    5: exceptional
+
+dimension_applicability:
+  applicable:
+    description: >
+      The question explicitly or implicitly elicits evidence relevant
+      to this evaluation dimension.
+    scoring: "Integer from 1 to 5."
+  not_applicable:
+    description: >
+      The question does not reasonably elicit this dimension.
+    scoring: null
+  important_rule: >
+    Missing evidence for an applicable dimension is not not_applicable.
+    It should be reflected in the score and evidence annotations.
+
+dimensions:
+  - id: relevance
+    description: How directly the answer addresses the question.
+    applicability: universal
+    anchors:
+      1: Does not address the question or responds to a different task.
+      2: Tangentially related but misses most of the request.
+      3: Addresses the central request with some omissions.
+      4: Directly addresses the question and its principal requirements.
+      5: Precisely addresses the question, scope, and relevant constraints.
+
+  - id: domain_accuracy
+    description: Correctness of relevant factual, technical, or professional content.
+    applicability: knowledge_technical_and_domain_questions
+    anchors:
+      1: Contains material errors or fundamental misconceptions.
+      2: Contains substantial inaccuracies or important conceptual gaps.
+      3: Mostly correct but includes omissions or minor inaccuracies.
+      4: Correct, relevant, and appropriately qualified.
+      5: Accurate, nuanced, and recognises important limitations or edge cases.
+
+  - id: specificity
+    description: Degree of concrete and contextually meaningful detail.
+    applicability: question_dependent
+    anchors:
+      1: Entirely generic assertions with no meaningful detail.
+      2: Limited detail; context and actions remain vague.
+      3: Gives a concrete example or steps with some context.
+      4: Provides specific context, actions, and relevant constraints.
+      5: Provides precise, relevant detail that makes the response assessable.
+
+  - id: contribution_clarity
+    description: Clarity about the respondent's own actions and responsibilities.
+    applicability: past_behavior_and_experience_questions
+    anchors:
+      1: No identifiable personal contribution.
+      2: Contribution is vague or obscured by collective language.
+      3: Identifies personal actions but leaves some responsibility unclear.
+      4: Clearly distinguishes personal actions from team contributions.
+      5: Precisely explains ownership while fairly recognising collaborators.
+
+  - id: reasoning_quality
+    description: Quality of explanations, decisions, and trade-offs.
+    applicability: reasoning_and_decision_questions
+    anchors:
+      1: No relevant rationale or fundamentally illogical reasoning.
+      2: Gives a weak or incomplete rationale.
+      3: Provides plausible reasoning and at least one relevant consideration.
+      4: Explains a coherent decision process and relevant trade-offs.
+      5: Demonstrates context-sensitive reasoning, alternatives, constraints,
+         and appropriate treatment of uncertainty.
+
+  - id: evidence_quality
+    description: Strength and relevance of support for claims.
+    applicability: question_dependent
+    anchors:
+      1: Claims are unsupported or evidence is absent where required.
+      2: Relies mainly on assertions with little supporting detail.
+      3: Provides some relevant supporting evidence, with gaps.
+      4: Provides specific evidence that supports the main claims.
+      5: Evidence is directly relevant, well-linked to claims, and appropriately
+         qualified or verifiable where possible.
+
+  - id: outcome_and_impact
+    description: Clarity and relevance of results or consequences.
+    applicability: outcome_and_achievement_questions
+    anchors:
+      1: No outcome is given when the question requires one.
+      2: Gives only a vague or unsupported outcome.
+      3: Describes a relevant result but does not explain its impact well.
+      4: Explains a credible outcome and its relationship to the actions taken.
+      5: Explains meaningful impact with suitable evidence and careful attribution.
+
+  - id: reflection_and_learning
+    description: Ability to identify learning and relevant subsequent changes.
+    applicability: reflective_and_past_experience_questions
+    anchors:
+      1: No relevant reflection when explicitly requested.
+      2: Gives a superficial or generic lesson.
+      3: Identifies a relevant lesson or adjustment.
+      4: Explains a specific insight and resulting change.
+      5: Shows nuanced learning and a credible transfer to future situations.
+
+  - id: communication_clarity
+    description: Understandability, organisation, and coherence of the answer.
+    applicability: universal
+    anchors:
+      1: The response is substantially unintelligible or incoherent.
+      2: Difficult to follow due to major clarity or organisation problems.
+      3: Understandable, with some organisational weaknesses.
+      4: Clear, coherent, and appropriately structured.
+      5: Exceptionally clear, concise, and suited to the question's complexity.
+
+  - id: ethical_judgment
+    description: Quality of ethical, professional, and safety-related reasoning.
+    applicability: ethical_compliance_and_responsibility_questions
+    anchors:
+      1: Misses a material ethical, legal, or safety concern.
+      2: Recognises a concern but proposes an inadequate response.
+      3: Identifies the main concern and a reasonable response.
+      4: Considers stakeholders, relevant principles, risks, and safeguards.
+      5: Balances competing duties, mitigation, escalation, accountability,
+         and uncertainty appropriately.
+
+overall_quality_labels:
+  method: holistic_judgment
+  arithmetic_average_allowed: false
+  labels:
+    inadequate: >
+      Fails to address the core task, or contains major inaccuracies
+      or an absence of essential evidence.
+    weak: >
+      Some relevant content is present, but major gaps remain in
+      specificity, correctness, reasoning, or supporting evidence.
+    acceptable: >
+      Meets the central requirement with sufficient correctness and
+      some relevant support, although notable weaknesses remain.
+    strong: >
+      Direct, specific, well-reasoned, and supported by relevant evidence,
+      with no major gap for the question's context.
+    exceptional: >
+      Demonstrates unusually complete, nuanced, context-sensitive reasoning
+      and strong supporting evidence, with appropriate treatment of
+      constraints, outcomes, and reflection where relevant.
+  safeguards:
+    - Verbosity alone does not increase quality.
+    - Confidence or assertiveness does not increase quality.
+    - A single preferred answer wording must not be enforced.
+    - Overall labels must be justified by a written rationale.
+
+evidence_annotation:
+  statuses:
+    - present
+    - partial
+    - missing
+  requirements:
+    - Link evidence to a declared evidence type.
+    - Preserve the exact original answer text.
+    - Use character spans for present and partial evidence.
+    - Do not assign text spans to missing evidence.
+    - Allow multiple evidence spans of the same type.
+    - Record a rationale for each annotation.
+  offsets:
+    unit: unicode_code_points
+    start: inclusive
+    end: exclusive
+    normalization_before_annotation: prohibited
+
+reviewer_protocol:
+  - Present the question and relevant job context to reviewers.
+  - Determine applicable scoring dimensions before rating.
+  - Keep initial ratings independent.
+  - Require a rationale for every dimension score.
+  - Record evidence spans separately from interpretations.
+  - Keep source and model identity hidden during blinded review where feasible.
+  - Preserve original reviewer ratings.
+  - Record adjudicated results separately.
+  - Version all rubric changes.
+
+agreement_analysis:
+  report:
+    - exact_agreement
+    - adjacent_agreement
+    - per_dimension_agreement
+    - confidence_intervals
+  recommended_statistics:
+    two_raters_ordinal: weighted_cohens_kappa
+    multiple_raters_or_missing_ratings: krippendorff_alpha_ordinal
+    numeric_aggregate_if_appropriate: intraclass_correlation
+  requirements:
+    - Specify the statistic and its assumptions.
+    - Specify the weighting scheme for ordinal scores.
+    - Report the number of items and raters.
+    - Do not treat agreement as proof of validity.
+    - Do not hide disagreements through early consensus.
+    - Set interpretation thresholds after the pilot study.
+
+fairness_and_language:
+  - Do not score accent, dialect, or regional identity.
+  - Do not equate English fluency with professional competence.
+  - Assess grammar only when it is explicitly job-relevant.
+  - Do not use educational institution prestige as a proxy for ability.
+  - Do not infer personality or mental-health conditions.
+  - Use job-relevant evidence and documented criteria.
+  - Preserve original-language answers and translation provenance.
+  - Use appropriate language expertise for multilingual annotation.
+  - Apply country-specific legal and occupational context where relevant.
+
+prohibited_uses:
+  - Automated hiring suitability decisions.
+  - Clinical or psychological diagnosis.
+  - Definitive personality classification.
+  - Candidate ranking based only on an overall answer label.
+
+research_references:
+  - id: campion_1988
+    citation: >
+      Campion, M. A., Pursell, E. D., & Brown, B. K. (1988).
+      Structured interviewing: Raising the psychometric properties
+      of the employment interview. Personnel Psychology, 41.
+    doi: "10.1111/j.1744-6570.1988.tb00630.x"
+
+  - id: campion_1997
+    citation: >
+      Campion, M. A., Palmer, D. K., & Campion, J. E. (1997).
+      A review of structure in the selection interview.
+      Personnel Psychology, 50(3), 655-702.
+    doi: "10.1111/j.1744-6570.1997.tb00709.x"
+
+  - id: levashina_2014
+    citation: >
+      Levashina, J., Hartwell, C. J., Morgeson, F. P., & Campion, M. A.
+      (2014). The structured employment interview: Narrative and
+      quantitative review of the research literature.
+      Personnel Psychology, 67(1), 241-293.
+    doi: "10.1111/peps.12052"
+
+  - id: bars_2017
+    citation: >
+      Exploring Methods for Developing Behaviorally Anchored Rating
+      Scales for Evaluating Structured Interview Performance (2017).
+    doi: "10.1002/ets2.12152"
+
+  - id: krippendorff_2011
+    citation: >
+      Krippendorff, K. (2011). Computing Krippendorff's Alpha-Reliability.
+    url: "https://repository.upenn.edu/asc_papers/43/"
+
+  - id: opm_structured_interviews
+    citation: "U.S. Office of Personnel Management. Structured Interviews."
+    url: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/"

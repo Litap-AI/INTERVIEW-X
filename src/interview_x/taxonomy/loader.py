@@ -1,7 +1,6 @@
 """Load and validate INTERVIEW-X taxonomy YAML files."""
 
 from pathlib import Path
-from typing import TypeVar
 
 import yaml
 from pydantic import BaseModel
@@ -11,10 +10,10 @@ from interview_x.schemas.taxonomy import (
     InterviewTaxonomy,
 )
 
-ModelType = TypeVar("ModelType", bound=BaseModel)
 
-
-def load_yaml_model(path: Path, model: type[ModelType]) -> ModelType:
+def load_yaml_model[ModelType: BaseModel](
+    path: Path, model: type[ModelType]
+) -> ModelType:
     if not path.is_file():
         raise FileNotFoundError(f"Taxonomy file not found: {path}")
 
@@ -22,7 +21,7 @@ def load_yaml_model(path: Path, model: type[ModelType]) -> ModelType:
         data = yaml.safe_load(file)
 
     if not isinstance(data, dict):
-        raise ValueError(f"Expected a YAML mapping in {path}")
+        raise TypeError(f"Expected a YAML mapping in {path}")
 
     return model.model_validate(data)
 

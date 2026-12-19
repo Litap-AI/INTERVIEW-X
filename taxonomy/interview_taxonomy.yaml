@@ -139,6 +139,8 @@ answer_evaluation_dimensions:
   - outcome_and_impact
   - reflection_and_learning
   - communication_clarity
+  - domain_accuracy
+  - ethical_judgment
 
 answer_quality_labels:
   - inadequate

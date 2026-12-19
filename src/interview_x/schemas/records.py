@@ -98,16 +98,18 @@ class ProvenanceRecord(StrictRecord):
                     f"Model-generated records require: {', '.join(missing)}"
                 )
 
-        if self.origin_type == "public_source_adapted":
-            if not self.source_reference or not self.source_license:
-                raise ValueError(
-                    "Adapted public records require source_reference "
-                    "and source_license"
-                )
+        if self.origin_type == "public_source_adapted" and (
+            not self.source_reference or not self.source_license
+        ):
+            raise ValueError(
+                "Adapted public records require source_reference and source_license"
+            )
 
-        if self.review_status in {"human_reviewed", "expert_reviewed"}:
-            if not self.reviewer_id:
-                raise ValueError("Reviewed records require a reviewer_id")
+        if (
+            self.review_status in {"human_reviewed", "expert_reviewed"}
+            and not self.reviewer_id
+        ):
+            raise ValueError("Reviewed records require a reviewer_id")
 
         return self
 
@@ -124,9 +126,9 @@ class PsychologyMapping(StrictRecord):
     limitations: list[str] = Field(min_length=1)
     reference_ids: list[str] = Field(min_length=1)
 
-    interpretation_status: Literal[
+    interpretation_status: Literal["theory_informed_not_psychometrically_validated"] = (
         "theory_informed_not_psychometrically_validated"
-    ] = "theory_informed_not_psychometrically_validated"
+    )
 
 
 class QuestionRecord(StrictRecord):
@@ -151,10 +153,13 @@ class QuestionRecord(StrictRecord):
     expected_evidence_types: list[Slug] = Field(min_length=1)
 
     industry_sector: Slug | None = None
-    country_code: Annotated[
-        str,
-        StringConstraints(pattern=r"^[A-Z]{2}$"),
-    ] | None = None
+    country_code: (
+        Annotated[
+            str,
+            StringConstraints(pattern=r"^[A-Z]{2}$"),
+        ]
+        | None
+    ) = None
     region_profile_id: Slug | None = None
     employment_context: Slug | None = None
 
@@ -194,11 +199,22 @@ class AnswerRecord(StrictRecord):
 
 
 class DimensionScore(StrictRecord):
-    """A single rubric dimension score and its explanation."""
+    """A scored or explicitly non-applicable rubric dimension."""
 
     dimension_id: Slug
-    score: int = Field(ge=1, le=5)
+    status: Literal["scored", "not_applicable"] = "scored"
+    score: int | None = Field(default=None, ge=1, le=5)
     rationale: str = Field(min_length=10)
+
+    @model_validator(mode="after")
+    def validate_applicability(self):
+        if self.status == "scored" and self.score is None:
+            raise ValueError("Scored dimensions require a score from 1 to 5")
+
+        if self.status == "not_applicable" and self.score is not None:
+            raise ValueError("Not-applicable dimensions must not have a score")
+
+        return self
 
 
 class EvidenceItem(StrictRecord):
@@ -221,9 +237,7 @@ class EvidenceItem(StrictRecord):
                 raise ValueError("Missing evidence cannot have a text span")
         else:
             if self.span_start is None or self.span_end is None:
-                raise ValueError(
-                    "Present or partial evidence requires a text span"
-                )
+                raise ValueError("Present or partial evidence requires a text span")
             if self.span_start >= self.span_end:
                 raise ValueError("Evidence span must have positive length")
 
@@ -252,6 +266,7 @@ class AnswerEvaluationRecord(StrictRecord):
         "strong",
         "exceptional",
     ]
+    overall_quality_rationale: str = Field(min_length=10)
 
     evaluation_method: Literal[
         "human",
@@ -266,6 +281,11 @@ class AnswerEvaluationRecord(StrictRecord):
 
     evaluator_id: str | None = None
     evaluator_model_id: str | None = None
+
+    # An adjudication references original independent evaluations.
+    # Original reviewer records must never be overwritten.
+    adjudicates_evaluation_ids: list[UUID] = Field(default_factory=list)
+
     review_status: ReviewStatus = "unreviewed"
     uncertainty_notes: list[str] = Field(default_factory=list)
 
@@ -276,22 +296,46 @@ class AnswerEvaluationRecord(StrictRecord):
         if len(dimension_ids) != len(set(dimension_ids)):
             raise ValueError("Duplicate evaluation dimensions")
 
-        if self.evaluation_method in {"human", "human_adjudicated"}:
-            if not self.evaluator_id:
-                raise ValueError("Human evaluations require evaluator_id")
+        if len(self.adjudicates_evaluation_ids) != len(
+            set(self.adjudicates_evaluation_ids)
+        ):
+            raise ValueError("Duplicate adjudicated evaluation IDs")
+
+        if self.evaluation_id in self.adjudicates_evaluation_ids:
+            raise ValueError("An evaluation cannot adjudicate itself")
+
+        if (
+            self.evaluation_method in {"human", "human_adjudicated"}
+            and not self.evaluator_id
+        ):
+            raise ValueError("Human evaluations require evaluator_id")
 
         if self.evaluation_method == "model" and not self.evaluator_model_id:
             raise ValueError("Model evaluations require evaluator_model_id")
 
+        if (
+            self.evaluation_method in {"human_adjudicated", "consensus"}
+            and len(self.adjudicates_evaluation_ids) < 2
+        ):
+            raise ValueError(
+                "Adjudication and consensus require at least "
+                "two original evaluation IDs"
+            )
+
+        if (
+            self.evaluation_method not in {"human_adjudicated", "consensus"}
+            and self.adjudicates_evaluation_ids
+        ):
+            raise ValueError(
+                "Only adjudication or consensus records may reference "
+                "original evaluation IDs"
+            )
+
         if self.evaluation_method == "illustrative":
             if not self.methodology_note:
-                raise ValueError(
-                    "Illustrative evaluations require methodology_note"
-                )
+                raise ValueError("Illustrative evaluations require methodology_note")
             if self.review_status != "unreviewed":
-                raise ValueError(
-                    "Illustrative evaluations must remain unreviewed"
-                )
+                raise ValueError("Illustrative evaluations must remain unreviewed")
 
         return self
 
@@ -345,23 +389,26 @@ class ConversationTurnRecord(StrictRecord):
         if self.turn_type in response_turns and self.speaker != "candidate":
             raise ValueError("This turn type requires candidate as speaker")
 
-        if self.turn_type in {
-            "primary_question",
-            "follow_up_question",
-            "interviewer_probe",
-        } and not self.question_id:
+        if (
+            self.turn_type
+            in {
+                "primary_question",
+                "follow_up_question",
+                "interviewer_probe",
+            }
+            and not self.question_id
+        ):
             raise ValueError("Question turns require question_id")
 
-        if self.turn_type in response_turns:
-            if not self.answer_id or not self.question_id:
-                raise ValueError(
-                    "Candidate response turns require answer_id and question_id"
-                )
+        if self.turn_type in response_turns and (
+            not self.answer_id or not self.question_id
+        ):
+            raise ValueError(
+                "Candidate response turns require answer_id and question_id"
+            )
 
         if self.evaluation_id and self.turn_type not in response_turns:
-            raise ValueError(
-                "An evaluation can only be linked to a response turn"
-            )
+            raise ValueError("An evaluation can only be linked to a response turn")
 
         if self.parent_turn_id == self.turn_id:
             raise ValueError("A turn cannot be its own parent")

@@ -3,7 +3,6 @@
 import json
 from collections import defaultdict
 from pathlib import Path
-from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -17,14 +16,12 @@ from interview_x.schemas.records import (
 from interview_x.taxonomy.loader import load_taxonomy_files
 from interview_x.taxonomy.record_validator import validate_question_taxonomy
 
-T = TypeVar("T", bound=BaseModel)
-
 
 class BundleValidationError(ValueError):
     """Raised when a serialized dataset bundle fails validation."""
 
 
-def read_jsonl(path: Path, model: type[T]) -> list[T]:
+def read_jsonl[T: BaseModel](path: Path, model: type[T]) -> list[T]:
     records = []
 
     if not path.is_file():
@@ -50,12 +47,83 @@ def ensure_unique_ids(records: list, field: str, label: str) -> dict:
     for record in records:
         record_id = getattr(record, field)
         if record_id in result:
-            raise BundleValidationError(
-                f"Duplicate {label} ID: {record_id}"
-            )
+            raise BundleValidationError(f"Duplicate {label} ID: {record_id}")
         result[record_id] = record
 
     return result
+
+
+def validate_adjudication_links(
+    evaluations: list[AnswerEvaluationRecord],
+) -> None:
+    """Verify that adjudications reference independent human evaluations."""
+
+    evaluation_map = {
+        evaluation.evaluation_id: evaluation for evaluation in evaluations
+    }
+
+    for adjudication in evaluations:
+        if adjudication.evaluation_method not in {
+            "human_adjudicated",
+            "consensus",
+        }:
+            continue
+
+        original_records = []
+
+        for original_id in adjudication.adjudicates_evaluation_ids:
+            original = evaluation_map.get(original_id)
+
+            if original is None:
+                raise BundleValidationError(
+                    f"Adjudication {adjudication.evaluation_id} references "
+                    f"unknown evaluation {original_id}"
+                )
+
+            if original.evaluation_method != "human":
+                raise BundleValidationError(
+                    "Adjudication sources must be independent human evaluations"
+                )
+
+            if original.answer_id != adjudication.answer_id:
+                raise BundleValidationError(
+                    "Adjudication and original evaluations must reference "
+                    "the same answer"
+                )
+
+            if original.question_id != adjudication.question_id:
+                raise BundleValidationError(
+                    "Adjudication and original evaluations must reference "
+                    "the same question"
+                )
+
+            if original.rubric_version != adjudication.rubric_version:
+                raise BundleValidationError(
+                    "Adjudication and original evaluations must use "
+                    "the same rubric version"
+                )
+
+            original_records.append(original)
+
+        reviewer_ids = [record.evaluator_id for record in original_records]
+
+        if len(set(reviewer_ids)) != len(reviewer_ids):
+            raise BundleValidationError(
+                "Adjudication sources must come from distinct reviewers"
+            )
+
+        if len(set(reviewer_ids)) < 2:
+            raise BundleValidationError(
+                "Adjudication requires at least two independent reviewers"
+            )
+
+        if (
+            adjudication.evaluation_method == "human_adjudicated"
+            and adjudication.evaluator_id in reviewer_ids
+        ):
+            raise BundleValidationError(
+                "The adjudicator must be independent of the original reviewers"
+            )
 
 
 def validate_bundle(bundle_dir: Path, repository_root: Path) -> dict:
@@ -70,18 +138,13 @@ def validate_bundle(bundle_dir: Path, repository_root: Path) -> dict:
 
     questions = read_jsonl(bundle_dir / "questions.jsonl", QuestionRecord)
     answers = read_jsonl(bundle_dir / "answers.jsonl", AnswerRecord)
-    evaluations = read_jsonl(
-        bundle_dir / "evaluations.jsonl", AnswerEvaluationRecord
-    )
-    turns = read_jsonl(
-        bundle_dir / "conversation_turns.jsonl", ConversationTurnRecord
-    )
+    evaluations = read_jsonl(bundle_dir / "evaluations.jsonl", AnswerEvaluationRecord)
+    turns = read_jsonl(bundle_dir / "conversation_turns.jsonl", ConversationTurnRecord)
 
     question_map = ensure_unique_ids(questions, "question_id", "question")
     answer_map = ensure_unique_ids(answers, "answer_id", "answer")
-    evaluation_map = ensure_unique_ids(
-        evaluations, "evaluation_id", "evaluation"
-    )
+    evaluation_map = ensure_unique_ids(evaluations, "evaluation_id", "evaluation")
+    validate_adjudication_links(evaluations)
     turn_map = ensure_unique_ids(turns, "turn_id", "turn")
 
     taxonomy, _india = load_taxonomy_files(repository_root)
