@@ -1,0 +1,48 @@
+{
+  "pilot_id": "INTERVIEW-X-HA-001",
+  "pilot_version": "0.1.0",
+  "rubric_version": "0.1.0",
+  "schema_version": "0.1.0",
+  "created_at": "2026-12-19T18:53:57.580553+00:00",
+  "status": "planned_for_independent_annotation",
+  "synthetic_only": true,
+  "answer_quality_labels_in_source": false,
+  "reference_scores_in_source": false,
+  "model_identity_visible_to_reviewers": false,
+  "reviewer_count_target": 2,
+  "items_per_reviewer": 40,
+  "total_question_answer_pairs": 40,
+  "category_counts": {
+    "behavioural": 8,
+    "situational": 8,
+    "technical_domain": 8,
+    "case_problem_solving": 8,
+    "motivation_reflection": 8
+  },
+  "languages": [
+    "en"
+  ],
+  "country_context": [
+    "IN"
+  ],
+  "dimensions": [
+    "relevance",
+    "domain_accuracy",
+    "specificity",
+    "contribution_clarity",
+    "reasoning_quality",
+    "evidence_quality",
+    "outcome_and_impact",
+    "reflection_and_learning",
+    "communication_clarity",
+    "ethical_judgment"
+  ],
+  "files": [
+    "questions.jsonl",
+    "answers.jsonl",
+    "pilot_items.csv",
+    "REVIEWER_GUIDE.md",
+    "reviewer_packets/reviewer_01.csv",
+    "reviewer_packets/reviewer_02.csv"
+  ]
+}

@@ -83,6 +83,8 @@ competency_families:
     - adaptability
     - learning_agility
     - quality_orientation
+    - reflective_practice
+    - goal_setting
   interpersonal:
     - communication
     - collaboration
@@ -99,6 +101,7 @@ competency_families:
     - ethical_judgment
     - risk_awareness
     - professional_responsibility
+    - procedural_fairness
   domain_expertise:
     - technical_knowledge
     - functional_expertise

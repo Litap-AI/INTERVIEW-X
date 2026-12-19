@@ -37,3 +37,8 @@ artifacts/
 # macOS
 .DS_Store
 .AppleDouble
+
+# Private human annotation returns
+data/pilot/**/completed_annotations/
+data/pilot/**/returned_annotations/
+data/pilot/**/reviewer_identity_mapping*
