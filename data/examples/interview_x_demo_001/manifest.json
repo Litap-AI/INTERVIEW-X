@@ -1,0 +1,15 @@
+{
+  "dataset_id": "interview_x_demo_001",
+  "dataset_version": "0.1.0",
+  "schema_version": "0.1.0",
+  "created_at": "2026-12-19T12:00:00+05:30",
+  "synthetic_only": true,
+  "evaluation_status": "illustrative_not_validated",
+  "license_status": "not_selected",
+  "record_counts": {
+    "questions": 2,
+    "answers": 4,
+    "evaluations": 4,
+    "conversation_turns": 4
+  }
+}

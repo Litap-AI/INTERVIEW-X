@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "ProvenanceRecord": {
+      "additionalProperties": false,
+      "description": "How a record was created, transformed, and reviewed.",
+      "properties": {
+        "origin_type": {
+          "enum": [
+            "human_authored",
+            "expert_annotated",
+            "ai_generated",
+            "public_source_adapted",
+            "synthetic_scenario"
+          ],
+          "title": "Origin Type",
+          "type": "string"
+        },
+        "generation_method": {
+          "enum": [
+            "human_authored",
+            "model_generated",
+            "rule_based",
+            "adapted",
+            "mixed"
+          ],
+          "title": "Generation Method",
+          "type": "string"
+        },
+        "source_reference": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Reference"
+        },
+        "source_license": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source License"
+        },
+        "model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Id"
+        },
+        "model_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Revision"
+        },
+        "prompt_template_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Template Version"
+        },
+        "pipeline_version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Pipeline Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "review_status": {
+          "default": "unreviewed",
+          "enum": [
+            "unreviewed",
+            "automated_checks_passed",
+            "human_reviewed",
+            "expert_reviewed",
+            "rejected"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer Id"
+        }
+      },
+      "required": [
+        "origin_type",
+        "generation_method",
+        "pipeline_version",
+        "created_at"
+      ],
+      "title": "ProvenanceRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A response associated with a question, without an embedded score.",
+  "properties": {
+    "record_type": {
+      "const": "answer",
+      "default": "answer",
+      "title": "Record Type",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "0.1.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "answer_id": {
+      "format": "uuid",
+      "title": "Answer Id",
+      "type": "string"
+    },
+    "question_id": {
+      "format": "uuid",
+      "title": "Question Id",
+      "type": "string"
+    },
+    "response_text": {
+      "maxLength": 15000,
+      "minLength": 1,
+      "title": "Response Text",
+      "type": "string"
+    },
+    "language": {
+      "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+      "title": "Language",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/ProvenanceRecord"
+    }
+  },
+  "required": [
+    "answer_id",
+    "question_id",
+    "response_text",
+    "language",
+    "provenance"
+  ],
+  "title": "AnswerRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Litap-AI/INTERVIEW-X/main/schemas/json/answer-record.schema.json",
+  "x-interview-x-schema-version": "0.1.0"
+}
