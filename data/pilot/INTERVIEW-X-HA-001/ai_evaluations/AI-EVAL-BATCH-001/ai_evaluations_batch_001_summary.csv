@@ -1,0 +1,9 @@
+﻿pilot_item_id,evaluation_id,answer_id,overall_quality_label,confidence,relevance,domain_accuracy_status,specificity,contribution_clarity,reasoning_quality,evidence_quality,outcome_and_impact,reflection_and_learning,communication_clarity,ethical_judgment_status
+HA001-001,3ae1d074-670b-597f-9b10-59c8d60f6efb,990113ef-4e76-5f2a-a751-ae5d0571f105,strong,0.84,4,not_applicable,4,4,4,4,4,2,4,not_applicable
+HA001-002,33f95e81-be7d-5956-8b8d-b5bfeb88f388,8e938261-8999-53e2-ad49-970cbacb21a3,strong,0.87,5,not_applicable,4,4,4,4,4,4,4,not_applicable
+HA001-003,34f9ecc1-20af-5c43-99d1-10eb9dbc53f3,0fee414e-e9fd-5de3-93a5-b6cd02cca965,acceptable,0.83,4,not_applicable,4,4,3,3,3,2,4,not_applicable
+HA001-004,7e4b7361-6897-50ad-b0a8-6336a7330444,e95664da-addd-5ce3-a9be-bf05ae155003,acceptable,0.82,4,not_applicable,4,4,4,4,3,2,4,not_applicable
+HA001-005,efdebd69-9912-5452-ae2a-ff53793f7da6,4e2096bd-796f-5b40-8ed3-ec02aa18ebe4,strong,0.85,4,not_applicable,4,4,4,4,3,4,4,not_applicable
+HA001-006,9bc0fc4d-dac7-598f-b941-b80c6527c321,0f72fceb-a4d4-51bd-8710-7cddeeb1cdf7,strong,0.86,5,not_applicable,4,4,5,4,4,4,4,not_applicable
+HA001-007,94f0bce2-e584-5f79-8e14-ea63f16a73d7,ea1962cf-84dd-5903-9144-bebb77747ab7,strong,0.88,5,not_applicable,4,4,5,4,4,3,4,not_applicable
+HA001-008,cc167da2-41f3-55da-bd7b-b17339727c50,7a8d6d24-2aa9-52a4-8d27-da69d0d588cf,acceptable,0.82,4,not_applicable,3,4,3,3,3,4,4,not_applicable

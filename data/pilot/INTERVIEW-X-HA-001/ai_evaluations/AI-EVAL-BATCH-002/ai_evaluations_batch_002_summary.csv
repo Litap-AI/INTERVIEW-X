@@ -1,0 +1,9 @@
+﻿pilot_item_id,role,overall_quality_label,confidence,scored_dimensions,not_applicable_dimensions,mean_applicable_dimension_score,evidence_items,evaluation_method,review_status
+HA001-009,Senior Software Engineer,acceptable,0.86,6,4,3.83,4,model,unreviewed
+HA001-010,Finance Associate,strong,0.91,7,3,4.43,4,model,unreviewed
+HA001-011,HR Manager,strong,0.92,7,3,4.29,4,model,unreviewed
+HA001-012,Hospital Operations Coordinator,strong,0.9,7,3,4.43,4,model,unreviewed
+HA001-013,Quality Supervisor,strong,0.92,7,3,4.57,4,model,unreviewed
+HA001-014,Customer Support Lead,acceptable,0.84,6,4,3.67,4,model,unreviewed
+HA001-015,Public Service Officer,strong,0.93,7,3,4.43,4,model,unreviewed
+HA001-016,Fleet Coordinator,strong,0.92,7,3,4.43,4,model,unreviewed

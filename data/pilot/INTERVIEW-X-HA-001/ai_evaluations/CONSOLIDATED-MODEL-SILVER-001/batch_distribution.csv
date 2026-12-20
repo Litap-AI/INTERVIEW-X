@@ -1,0 +1,6 @@
+batch,case_range,category,cases,strong,acceptable,weak,inadequate,exceptional,mean_model_confidence
+AI-EVAL-BATCH-001,HA001-001 to HA001-008,Behavioural / Past Experience,8,5,3,0,0,0,0.846
+AI-EVAL-BATCH-002,HA001-009 to HA001-016,Situational / Hypothetical,8,6,2,0,0,0,0.9
+AI-EVAL-BATCH-003,HA001-017 to HA001-024,Technical / Domain Knowledge,8,7,1,0,0,0,0.904
+AI-EVAL-BATCH-004,HA001-025 to HA001-032,Case / Problem-Solving,8,7,1,0,0,0,0.9
+AI-EVAL-BATCH-005,HA001-033 to HA001-040,Motivation / Reflection,8,5,3,0,0,0,0.911

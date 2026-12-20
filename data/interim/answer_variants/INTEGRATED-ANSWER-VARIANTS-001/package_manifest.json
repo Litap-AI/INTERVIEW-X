@@ -1,0 +1,91 @@
+{
+  "dataset": "INTERVIEW-X",
+  "evaluation_package_id": "MODEL-EVALUATIONS-VARIANTS-120-001",
+  "rubric_version": "0.1.0",
+  "source_variant_answers": 120,
+  "evaluation_records": 120,
+  "batches": {
+    "batch_001": 24,
+    "batch_002": 24,
+    "batch_003": 24,
+    "batch_004": 24,
+    "batch_005": 24
+  },
+  "label_distribution": {
+    "inadequate": 40,
+    "acceptable": 13,
+    "strong": 31,
+    "weak": 36
+  },
+  "question_format_label_distribution": {
+    "behavioral_past": {
+      "inadequate": 8,
+      "acceptable": 5,
+      "strong": 7,
+      "weak": 4
+    },
+    "situational_hypothetical": {
+      "inadequate": 8,
+      "weak": 8,
+      "strong": 8
+    },
+    "knowledge_explanation": {
+      "inadequate": 8,
+      "weak": 9,
+      "acceptable": 4,
+      "strong": 3
+    },
+    "case_problem_solving": {
+      "inadequate": 8,
+      "weak": 8,
+      "strong": 8
+    },
+    "reflective_learning": {
+      "inadequate": 8,
+      "weak": 7,
+      "acceptable": 4,
+      "strong": 5
+    }
+  },
+  "evaluation_method": "model",
+  "evaluator_model_id": "openai:gpt-6",
+  "review_status": "unreviewed",
+  "provenance_note": "The same GPT-6-based assistant authored the synthetic variants and prepared these evaluations. This is model-generated silver data, not independent replication or human annotation.",
+  "evidence_annotation_note": "Category-specific cue-assisted sentence matching; spans were checked for offset bounds. Semantic evidence coverage and statuses have not been independently reviewed.",
+  "design_metadata_used_for_evaluation": false,
+  "design_profiles_embedded": false,
+  "human_review_performed": false,
+  "confidence_calibrated": false,
+  "gold_labels_claimed": false,
+  "files": [
+    "ai_evaluations_variants_120.jsonl",
+    "evaluation_summary_120.csv",
+    "evaluation_manifest.json",
+    "package_manifest.json",
+    "EVALUATION_METHOD_AND_LIMITATIONS.md",
+    "README_INSTALL.txt",
+    "batches/ai_evaluations_variants_batch_001.jsonl",
+    "batches/ai_evaluations_variants_batch_002.jsonl",
+    "batches/ai_evaluations_variants_batch_003.jsonl",
+    "batches/ai_evaluations_variants_batch_004.jsonl",
+    "batches/ai_evaluations_variants_batch_005.jsonl",
+    "scripts/validate_variant_evaluations.py"
+  ],
+  "source_hashes": {
+    "batch_001_answers_sha256": "cb0c4824180a3d81c0c6d393fa52832e485c4b8671a181fd3aae22b51fcb70b3",
+    "batch_002_answers_sha256": "e4e8d5970f9a817fb48b50c3e135a190a61251d63f76d33df2399f879a2ea7d4",
+    "batch_003_answers_sha256": "9ac02cd7e3c59e5fc37273e01e98e2cf2e3f9832d2414ad0c3487ccb6874abac",
+    "batch_004_answers_sha256": "62025bda7245dbd1de73d49f3f1f415a10608464c0204791a424aa6190a3f5e1",
+    "batch_005_answers_sha256": "6dd371d58af49465b9883bf0c1fbaeceabf2c1c161fdae62e039c173bc49ec88"
+  },
+  "validation_preflight": {
+    "evaluation_count": "passed",
+    "unique_evaluation_ids": "passed",
+    "unique_answer_references": "passed",
+    "one_to_one_answer_question_links": "passed",
+    "ten_rubric_dimensions": "passed",
+    "evidence_offset_bounds": "passed",
+    "missing_evidence_span_rules": "passed",
+    "no_design_metadata_ingested": "passed"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "batch_id": "AI-EVAL-BATCH-002",
+  "pilot_id": "INTERVIEW-X-HA-001",
+  "pilot_version": "0.1.0",
+  "rubric_version": "0.1.0",
+  "pilot_item_range": [
+    "HA001-009",
+    "HA001-016"
+  ],
+  "record_count": 8,
+  "evaluation_method": "model",
+  "evaluator_model_id": "openai:gpt-6",
+  "label_type": "provisional_silver_labels",
+  "human_reviewed": false,
+  "human_inter_rater_reliability_claimed": false,
+  "dimensions_per_record": 10,
+  "evidence_spans": "Unicode code-point indexing; inclusive start, exclusive end",
+  "overall_quality_distribution": {
+    "inadequate": 0,
+    "weak": 0,
+    "acceptable": 2,
+    "strong": 6,
+    "exceptional": 0
+  },
+  "files": [
+    "ai_evaluations_batch_002.jsonl",
+    "ai_evaluations_batch_002_summary.csv"
+  ],
+  "created_at_utc": "2026-12-20T17:20:25.620675+00:00"
+}

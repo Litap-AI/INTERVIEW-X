@@ -1,0 +1,159 @@
+{
+  "dataset": "INTERVIEW-X",
+  "pilot_id": "INTERVIEW-X-HA-001",
+  "artifact_version": "0.1.0",
+  "created_date": "2026-12-20",
+  "artifact_type": "consolidated_model_silver_evaluations",
+  "record_count": 40,
+  "unique_evaluation_ids": 40,
+  "unique_answer_ids": 40,
+  "unique_question_ids": 40,
+  "rubric_version": "0.1.0",
+  "evaluation_method": "model",
+  "evaluator_model_id": "openai:gpt-6",
+  "review_status": "unreviewed",
+  "human_validated": false,
+  "gold_standard": false,
+  "psychometric_validity_claim": false,
+  "label_distribution": {
+    "strong": 30,
+    "acceptable": 10
+  },
+  "label_percentages": {
+    "strong": 75.0,
+    "acceptable": 25.0
+  },
+  "model_reported_confidence": {
+    "mean": 0.8922,
+    "minimum": 0.82,
+    "maximum": 0.94,
+    "calibrated": false
+  },
+  "batch_coverage": [
+    {
+      "batch": "AI-EVAL-BATCH-001",
+      "case_range": "HA001-001 to HA001-008",
+      "category": "Behavioural / Past Experience",
+      "cases": 8,
+      "strong": 5,
+      "acceptable": 3,
+      "weak": 0,
+      "inadequate": 0,
+      "exceptional": 0,
+      "mean_model_confidence": 0.846
+    },
+    {
+      "batch": "AI-EVAL-BATCH-002",
+      "case_range": "HA001-009 to HA001-016",
+      "category": "Situational / Hypothetical",
+      "cases": 8,
+      "strong": 6,
+      "acceptable": 2,
+      "weak": 0,
+      "inadequate": 0,
+      "exceptional": 0,
+      "mean_model_confidence": 0.9
+    },
+    {
+      "batch": "AI-EVAL-BATCH-003",
+      "case_range": "HA001-017 to HA001-024",
+      "category": "Technical / Domain Knowledge",
+      "cases": 8,
+      "strong": 7,
+      "acceptable": 1,
+      "weak": 0,
+      "inadequate": 0,
+      "exceptional": 0,
+      "mean_model_confidence": 0.904
+    },
+    {
+      "batch": "AI-EVAL-BATCH-004",
+      "case_range": "HA001-025 to HA001-032",
+      "category": "Case / Problem-Solving",
+      "cases": 8,
+      "strong": 7,
+      "acceptable": 1,
+      "weak": 0,
+      "inadequate": 0,
+      "exceptional": 0,
+      "mean_model_confidence": 0.9
+    },
+    {
+      "batch": "AI-EVAL-BATCH-005",
+      "case_range": "HA001-033 to HA001-040",
+      "category": "Motivation / Reflection",
+      "cases": 8,
+      "strong": 5,
+      "acceptable": 3,
+      "weak": 0,
+      "inadequate": 0,
+      "exceptional": 0,
+      "mean_model_confidence": 0.911
+    }
+  ],
+  "dimension_status_counts": {
+    "communication_clarity:scored": 40,
+    "contribution_clarity:not_applicable": 30,
+    "contribution_clarity:scored": 10,
+    "domain_accuracy:not_applicable": 16,
+    "domain_accuracy:scored": 24,
+    "ethical_judgment:not_applicable": 32,
+    "ethical_judgment:scored": 8,
+    "evidence_quality:scored": 40,
+    "outcome_and_impact:not_applicable": 24,
+    "outcome_and_impact:scored": 16,
+    "reasoning_quality:scored": 40,
+    "reflection_and_learning:not_applicable": 24,
+    "reflection_and_learning:scored": 16,
+    "relevance:scored": 40,
+    "specificity:scored": 40
+  },
+  "evidence_status_counts": {
+    "present": 157,
+    "partial": 9,
+    "missing": 2
+  },
+  "files": [
+    "ai_evaluations_model_silver_40.jsonl",
+    "ai_evaluations_model_silver_40_summary.csv",
+    "batch_distribution.csv",
+    "PILOT_AI_EVALUATION_AUDIT.md",
+    "manifest.json"
+  ],
+  "source_batches": [
+    {
+      "batch": "AI-EVAL-BATCH-001",
+      "case_range": "HA001-001 to HA001-008",
+      "category": "Behavioural / Past Experience"
+    },
+    {
+      "batch": "AI-EVAL-BATCH-002",
+      "case_range": "HA001-009 to HA001-016",
+      "category": "Situational / Hypothetical"
+    },
+    {
+      "batch": "AI-EVAL-BATCH-003",
+      "case_range": "HA001-017 to HA001-024",
+      "category": "Technical / Domain Knowledge"
+    },
+    {
+      "batch": "AI-EVAL-BATCH-004",
+      "case_range": "HA001-025 to HA001-032",
+      "category": "Case / Problem-Solving"
+    },
+    {
+      "batch": "AI-EVAL-BATCH-005",
+      "case_range": "HA001-033 to HA001-040",
+      "category": "Motivation / Reflection"
+    }
+  ],
+  "limitations": [
+    "Single-model evaluations only",
+    "All records unreviewed",
+    "Model confidence not calibrated",
+    "No human inter-rater reliability",
+    "No psychometric or hiring validity claim",
+    "Synthetic pilot answers may underrepresent weak/incomplete answer patterns"
+  ],
+  "validation_scope": "Cross-batch structural audit. User individually reported local Pydantic, rubric, answer-reference, and evidence-offset validation passed for each of the five batches."
+}

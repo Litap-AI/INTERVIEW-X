@@ -1,0 +1,68 @@
+{
+  "dataset": "INTERVIEW-X",
+  "pilot_id": "INTERVIEW-X-HA-001",
+  "integration_id": "INTEGRATED-ANSWER-VARIANTS-001",
+  "schema_version": "0.1.0",
+  "status": "integrated_unreviewed_synthetic_expansion",
+  "source_records": {
+    "original_answers": 40,
+    "generated_variants": 120,
+    "combined_answers": 160,
+    "questions": 40
+  },
+  "per_question": {
+    "questions_with_one_original_answer": 40,
+    "generated_variants_per_question": 3,
+    "combined_answers_per_question": 4
+  },
+  "generated_profile_counts": {
+    "inadequate": 40,
+    "weak": 40,
+    "exceptional": 40
+  },
+  "generated_answers_provenance": {
+    "origin_type": "ai_generated",
+    "generation_method": "model_generated",
+    "model_id": "openai:gpt-6",
+    "model_revision": "gpt-6",
+    "prompt_template_version": "answer-variants-0.1.0",
+    "review_status": "unreviewed"
+  },
+  "profile_semantics": "design_profile is construction metadata, not a gold label, reference label, or evaluator-produced score.",
+  "evaluations_included": false,
+  "split_assignments_included": false,
+  "original_pilot_files_modified": false,
+  "source_hashes": {
+    "pilot_questions_sha256": "6bba212bc5199c7234e1138957927f3c7fbd4fdadff5f70e30f7160372b1aa5f",
+    "pilot_original_answers_sha256": "53ac587aea3408ed01ac3d4dbae71f46974f87e6c03b3bd40251214bae3a5791",
+    "batch_001_answers_sha256": "cb0c4824180a3d81c0c6d393fa52832e485c4b8671a181fd3aae22b51fcb70b3",
+    "batch_001_metadata_sha256": "b38c130ac3ffa3c8d25fd78f87fa175e76e19f0426a8fae0332759805ed93115",
+    "batch_002_answers_sha256": "e4e8d5970f9a817fb48b50c3e135a190a61251d63f76d33df2399f879a2ea7d4",
+    "batch_002_metadata_sha256": "45046aa1ee11d720e1bfcfd27a516481aeaa4fa744676f060f5289f474f69d7a",
+    "batch_003_answers_sha256": "9ac02cd7e3c59e5fc37273e01e98e2cf2e3f9832d2414ad0c3487ccb6874abac",
+    "batch_003_metadata_sha256": "297504021275efbe7f38fbad829da5d27f191278b727949e6ef471cab49b5f2b",
+    "batch_004_answers_sha256": "62025bda7245dbd1de73d49f3f1f415a10608464c0204791a424aa6190a3f5e1",
+    "batch_004_metadata_sha256": "7994731e29b071e57476e7a1c87da5417cb743836b73bf1a2a7b40ff7779312a",
+    "batch_005_answers_sha256": "6dd371d58af49465b9883bf0c1fbaeceabf2c1c161fdae62e039c173bc49ec88",
+    "batch_005_metadata_sha256": "4f65761f93b7deba8ddb8ebdd000d43e32e27b209c33ae179e5b8a64a86b9400"
+  },
+  "output_hashes": {
+    "answers_expanded_160_sha256": "8f90e251d9b6531db1d0efef60c6b88ccf3f7241a53bf639c73c3faf3467d04a",
+    "variant_design_metadata_120_sha256": "c7de1c17e62c853207cec5186989862efd6f15344d25537f8bbd0493ac7325e8"
+  },
+  "validation": {
+    "pydantic_schema": "passed",
+    "question_references": "passed",
+    "metadata_links": "passed",
+    "provenance": "passed",
+    "unique_answer_ids": "passed",
+    "original_answer_preservation": "passed",
+    "batch_coverage": "passed",
+    "profile_balance": "passed"
+  },
+  "files": [
+    "answers_expanded_160.jsonl",
+    "variant_design_metadata_120.csv",
+    "manifest.json"
+  ]
+}

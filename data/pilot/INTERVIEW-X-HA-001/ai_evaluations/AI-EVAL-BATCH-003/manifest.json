@@ -1,0 +1,37 @@
+{
+  "dataset": "INTERVIEW-X",
+  "pilot_id": "INTERVIEW-X-HA-001",
+  "batch_id": "AI-EVAL-BATCH-003",
+  "batch_category": "technical_domain_knowledge_explanation",
+  "case_range": [
+    "HA001-017",
+    "HA001-024"
+  ],
+  "case_count": 8,
+  "rubric_version": "0.1.0",
+  "evaluation_method": "model",
+  "evaluator_model_id": "openai:gpt-6",
+  "review_status": "unreviewed",
+  "label_distribution": {
+    "strong": 7,
+    "acceptable": 1
+  },
+  "synthetic_source_records": true,
+  "silver_labels_only": true,
+  "human_validated": false,
+  "gold_standard": false,
+  "psychometric_validity_claim": false,
+  "created_date": "2026-12-20",
+  "files": [
+    "ai_evaluations_batch_003.jsonl",
+    "ai_evaluations_batch_003_summary.csv",
+    "README.txt",
+    "manifest.json"
+  ],
+  "methodology_note": "Provisional AI-generated silver-label evaluation using INTERVIEW-X answer rubric v0.1.0. This record is not a human annotation, independent review, gold-standard label, or psychometric validation result.",
+  "validation_notes": [
+    "Evidence excerpts and Unicode code-point offsets were checked against the original answer text during file generation.",
+    "The user's local Pydantic, answer-reference, and rubric validation remains the required final validation step.",
+    "No human reviewer labels or inter-rater reliability results are included."
+  ]
+}

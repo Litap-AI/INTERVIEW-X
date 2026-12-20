@@ -1,0 +1,26 @@
+{
+  "batch_id": "AI-EVAL-BATCH-001",
+  "pilot_id": "INTERVIEW-X-HA-001",
+  "source_sample_group": "behavioural",
+  "record_count": 8,
+  "rubric_version": "0.1.0",
+  "evaluation_method": "model",
+  "evaluator_model_id": "openai:gpt-6",
+  "label_type": "silver",
+  "human_reviewed": false,
+  "independent_model_replication": false,
+  "human_inter_rater_reliability_claimed": false,
+  "review_status": "unreviewed",
+  "dimensions_per_record": 10,
+  "evidence_items_per_record": 5,
+  "files": [
+    "ai_evaluations_batch_001.jsonl",
+    "ai_evaluations_batch_001_summary.csv"
+  ],
+  "limitations": [
+    "Single-model provisional evaluation; not independent human annotation.",
+    "Scores and overall labels are silver labels for development, not validated gold labels.",
+    "No human inter-rater reliability or psychometric validity is established.",
+    "Confidence values represent model self-assessed confidence and are not calibrated probabilities."
+  ]
+}
