@@ -22,7 +22,6 @@ from pathlib import Path
 
 from interview_x.schemas.records import AnswerRecord, QuestionRecord
 
-
 BATCHES = {
     1: {
         "folder": "ANSWER-VARIANTS-BATCH-001",

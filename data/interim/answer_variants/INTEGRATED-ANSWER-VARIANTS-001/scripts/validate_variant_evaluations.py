@@ -13,8 +13,8 @@ from interview_x.schemas.records import (
     QuestionRecord,
     validate_evaluation_against_answer,
 )
-from interview_x.taxonomy.rubric_loader import load_answer_rubric
 from interview_x.schemas.rubric import validate_evaluation_against_rubric
+from interview_x.taxonomy.rubric_loader import load_answer_rubric
 
 
 def read_jsonl(path: Path, model):
@@ -119,7 +119,7 @@ def main() -> None:
                     raise ValueError(f"Evidence span out of bounds: {evaluation.evaluation_id}")
         labels[evaluation.overall_quality_label] += 1
 
-    if set(e.answer_id for e in evaluations) != {
+    if {e.answer_id for e in evaluations} != {
         a.answer_id for a in answers if a.provenance.origin_type == "ai_generated"
     }:
         raise ValueError("Evaluation set does not cover exactly the 120 generated variants.")

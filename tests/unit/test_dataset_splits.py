@@ -1,6 +1,6 @@
 """Tests for leakage-aware dataset splitting."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import pytest
@@ -31,7 +31,7 @@ def make_question(question_id: UUID, question_format: str) -> QuestionRecord:
             origin_type="synthetic_scenario",
             generation_method="human_authored",
             pipeline_version="0.1.0",
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
             review_status="unreviewed",
         ),
     )

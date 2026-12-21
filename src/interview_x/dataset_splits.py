@@ -23,7 +23,6 @@ from interview_x.schemas.records import (
     validate_evaluation_against_answer,
 )
 
-
 SPLIT_NAMES = ("train", "validation", "test")
 
 
@@ -165,7 +164,7 @@ def build_group_assignments(
         ordered = sorted(
             group_ids,
             key=lambda group_id: hashlib.sha256(
-                f"{seed}|{stratum}|{group_id}".encode("utf-8")
+                f"{seed}|{stratum}|{group_id}".encode()
             ).hexdigest(),
         )
         counts = _allocate_counts(len(ordered), ratios)

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate INTERVIEW-X
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.13.12"
+          require-checksums: true
+          enable-cache: true
+
+      - name: Install project Python
+        run: uv python install
+
+      - name: Install locked dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Validate taxonomy
+        run: uv run python scripts/validate_taxonomy.py
+
+      - name: Validate example bundle
+        run: uv run python scripts/validate_bundle.py
+
+      - name: Run tests
+        run: uv run pytest -q
+
+      - name: Run Ruff
+        run: uv run ruff check .
+
+      - name: Build package
+        run: uv build

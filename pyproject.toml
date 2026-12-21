@@ -1,16 +1,20 @@
 [project]
 name = "interview-x"
 version = "0.1.0"
-description = "Add your description here"
+description = "Research data contracts and validation tools for evidence-centred interview datasets."
 readme = "README.md"
 authors = [
-    { name = "Rohit Manikrao Patil", email = "litapartintel@gmail.com" }
+    { name = "Rohit Manikrao Patil", email = "82316545+Litap-AI@users.noreply.github.com" }
 ]
 requires-python = ">=3.15"
 dependencies = [
     "pydantic>=2.14,<3",
     "pyyaml>=6.0.5,<7",
 ]
+
+[project.urls]
+Repository = "https://github.com/Litap-AI/INTERVIEW-X"
+Issues = "https://github.com/Litap-AI/INTERVIEW-X/issues"
 
 [project.scripts]
 interview-x = "interview_x:main"
